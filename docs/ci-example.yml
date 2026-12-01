@@ -1,0 +1,20 @@
+name: Checks
+on: [push, pull_request]
+jobs:
+  dataset-invariants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  native-build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/build-app.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EurybiaPro-macOS-research-preview
+          path: dist/EurybiaPro.app

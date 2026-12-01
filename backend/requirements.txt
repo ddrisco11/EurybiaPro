@@ -1,0 +1,2 @@
+# Tested release range. PyTorch is installed by Ultralytics for the host platform.
+ultralytics>=8.3.0,<9
