@@ -25,3 +25,7 @@ The synthetic test verifies execution and data flow. Its metrics are deliberatel
 Real ML smoke test: Python 3.12.11, Ultralytics 8.4.224, PyTorch 2.15.0, torchvision 0.29.2, CPU. `backend/requirements-tested.txt` records the complete local ML dependency set. The default installer uses a supported Ultralytics 8.x range; use the tested file when reproducing this exact environment on a compatible host.
 
 CPU timing is affected by warm-up, thread scheduling, package versions, and image size. The report records the relevant settings but should not be interpreted as a general hardware benchmark.
+
+## CI template
+
+`docs/ci-example.yml` contains the dataset-check and native-build workflow. It is supplied as an inert template because the publishing credential lacks GitHub’s `workflow` scope. CI was not installed or executed; the checks above were run locally. To enable it later, copy it to `.github/workflows/checks.yml` using a credential authorized for workflows.
